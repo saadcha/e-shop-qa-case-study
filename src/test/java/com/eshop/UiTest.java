@@ -1,7 +1,6 @@
 package com.eshop;
 
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -49,14 +48,22 @@ class UiTest {
     private static WebDriver driver;
     private static WebDriverWait wait;
 
-    @BeforeAll
-    static void startBrowser() {
+    /**
+     * Un navigateur neuf par test : isole totalement les tests
+     * et évite les pertes de saisie liées aux rechargements
+     * d'une session Chrome persistante.
+     */
+    @BeforeEach
+    void startFreshBrowserAndResetSession() {
         driver = WebDriverFactory.create();
         wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        driver.get(baseUrl());
+        ((JavascriptExecutor) driver).executeScript("localStorage.clear();");
+        waitForAppReady();
     }
 
-    @AfterAll
-    static void stopBrowser() {
+    @AfterEach
+    void stopBrowser() {
         if (driver != null) {
             driver.quit();
         }
@@ -64,14 +71,6 @@ class UiTest {
 
     private String baseUrl() {
         return "http://127.0.0.1:" + port;
-    }
-
-    @BeforeEach
-    void resetSession() {
-        driver.get(baseUrl());
-        ((JavascriptExecutor) driver).executeScript("localStorage.clear();");
-        driver.navigate().refresh();
-        waitForAppReady();
     }
 
     /** Attend que le front (app.js) soit réellement prêt. */

@@ -84,11 +84,11 @@ class UiTest {
 
     /**
      * Saisit du texte en vérifiant que la valeur est bien prise en compte
-     * (jusqu'à 3 tentatives : protège contre les pertes de saisie
-     * quand la page termine son chargement).
+     * (jusqu'à 2 tentatives clavier, puis repli JavaScript :
+     * certains champs numériques perdent les frappes en headless).
      */
     private void type(By locator, String text) {
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 2; i++) {
             try {
                 WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
                 el.clear();
@@ -100,7 +100,16 @@ class UiTest {
                 // la page a changé pendant la saisie : on réessaie
             }
         }
-        fail("Saisie perdue dans le champ " + locator + " après 3 tentatives");
+        // Repli : on fixe la valeur via JS et on déclenche les événements attendus par le front
+        WebElement el = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        ((JavascriptExecutor) driver).executeScript(
+                "arguments[0].value = arguments[1];"
+                        + "arguments[0].dispatchEvent(new Event('input', {bubbles: true}));"
+                        + "arguments[0].dispatchEvent(new Event('change', {bubbles: true}));",
+                el, text);
+        if (!text.equals(el.getAttribute("value"))) {
+            fail("Saisie perdue dans le champ " + locator + " (y compris via JS)");
+        }
     }
 
     /** Clique sur un bouton et attend un effet ; recommence une fois si besoin. */

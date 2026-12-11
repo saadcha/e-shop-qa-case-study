@@ -2,7 +2,8 @@
 
 ![Java](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3-green)
-![Tests](https://img.shields.io/badge/tests-JUnit%205-blue)
+![Tests](https://img.shields.io/badge/tests-JUnit%205%20%C2%B7%20RestAssured%20%C2%B7%20Selenium-blue)
+![CI](https://github.com/saadcha/e-shop-qa-case-study/actions/workflows/ci.yml/badge.svg)
 ![Licence](https://img.shields.io/badge/licence-MIT-lightgrey)
 
 Projet portfolio **Développement + QA** : une API e-commerce Spring Boot,
@@ -36,7 +37,9 @@ utilisée comme terrain d'application d'une démarche qualité complète
 | Authentification | JWT (jjwt) |
 | Base de données | H2 (mémoire, démo) — driver MySQL fourni |
 | Documentation | springdoc-openapi (Swagger UI) |
-| Tests | JUnit 5, Mockito, Spring Boot Test |
+| Front de démonstration | HTML / CSS / JavaScript (API REST) |
+| Tests | JUnit 5, Mockito, RestAssured (API), Selenium (E2E) |
+| CI/CD | GitHub Actions |
 | Build | Maven |
 
 ---
@@ -55,6 +58,7 @@ L'application démarre sur `http://localhost:8080`.
 
 | Ressource | URL |
 |---|---|
+| Front de démonstration | http://localhost:8080 |
 | Swagger UI | http://localhost:8080/swagger-ui.html |
 | OpenAPI (JSON) | http://localhost:8080/v3/api-docs |
 | Console H2 | http://localhost:8080/h2-console (JDBC URL : `jdbc:h2:mem:eshop`) |
@@ -114,6 +118,32 @@ Toutes les routes « Connecté » exigent un en-tête :
 
 ---
 
+## 🧪 Tests automatisés
+
+```bash
+# Tests unitaires + tests d'API (RestAssured) — rapides, sans navigateur
+mvn test
+
+# Tests E2E (Selenium, interface web, Chrome headless)
+mvn test -Pe2e
+```
+
+| Suite | Outils | Périmètre |
+|---|---|---|
+| Tests unitaires | JUnit 5 + Mockito | Services métier |
+| Tests d'API | RestAssured | Auth, produits, panier, commandes, sécurité |
+| Tests E2E | Selenium | Parcours utilisateur sur le front (connexion, panier, commande) |
+| Tests Postman | `tests-api/postman-collection.json` | Campagne API manuelle / démonstration |
+
+Les tests d'API couvrent les règles métier ; ceux en attente de correction
+d'un bug connu sont marqués `@Disabled` avec leur identifiant et seront
+réactivés après correction (tests de non-régression).
+
+La CI (**GitHub Actions**) exécute les deux suites à chaque push : voir
+`.github/workflows/ci.yml`.
+
+---
+
 ## 📁 Structure du projet
 
 ```
@@ -127,8 +157,13 @@ e-shop-qa/
 │   ├── web/             # Contrôleurs REST
 │   │   └── dto/         # Requêtes / réponses
 │   └── exception/       # Erreurs standardisées
-├── src/main/resources/  # application.yml
-└── src/test/java/       # Tests unitaires (JUnit 5 + Mockito)
+├── src/main/resources/
+│   ├── application.yml
+│   └── static/          # Front de démonstration (index.html, app.js, style.css)
+├── src/test/java/       # Tests unitaires, API (RestAssured), E2E (Selenium)
+├── tests-api/           # Collection Postman
+├── qa-documentation/    # Livrables QA (plan de test, cas de test, bugs...)
+└── .github/workflows/   # CI GitHub Actions
 ```
 
 ---

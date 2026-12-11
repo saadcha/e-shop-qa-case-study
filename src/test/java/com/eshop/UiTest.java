@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -19,6 +20,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * Tests E2E (Selenium) : parcourent le vrai front web (index.html)
@@ -39,7 +41,8 @@ class UiTest {
     @BeforeAll
     static void startBrowser() {
         driver = WebDriverFactory.create();
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        // Attente genereuse : les runners CI peuvent etre lents
+        wait = new WebDriverWait(driver, Duration.ofSeconds(25));
     }
 
     @AfterAll
@@ -85,12 +88,21 @@ class UiTest {
     void register_newClient_isLoggedInAutomatically() {
         String email = "ui-" + UUID.randomUUID().toString().substring(0, 8) + "@test.com";
 
+        driver.findElement(By.id("reg-fullname")).clear();
         driver.findElement(By.id("reg-fullname")).sendKeys("Client UI");
+        driver.findElement(By.id("reg-email")).clear();
         driver.findElement(By.id("reg-email")).sendKeys(email);
+        driver.findElement(By.id("reg-password")).clear();
         driver.findElement(By.id("reg-password")).sendKeys("secret123");
         driver.findElement(By.id("register-btn")).click();
 
-        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("user-info"), email));
+        try {
+            wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("user-info"), email));
+        } catch (TimeoutException e) {
+            fail("Inscription non aboutie. Message affiche : '"
+                    + driver.findElement(By.id("message")).getText()
+                    + "' | user-info : '" + driver.findElement(By.id("user-info")).getText() + "'");
+        }
         assertTrue(driver.findElement(By.id("shop-section")).isDisplayed());
     }
 

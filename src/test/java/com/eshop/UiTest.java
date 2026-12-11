@@ -99,9 +99,20 @@ class UiTest {
         try {
             wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("user-info"), email));
         } catch (TimeoutException e) {
-            fail("Inscription non aboutie. Message affiche : '"
-                    + driver.findElement(By.id("message")).getText()
-                    + "' | user-info : '" + driver.findElement(By.id("user-info")).getText() + "'");
+            // Diagnostic complet : lit le textContent (visible OU masque) + capture d'ecran
+            String messageText = String.valueOf(
+                    ((JavascriptExecutor) driver).executeScript(
+                            "return document.getElementById('message').textContent;"));
+            String userInfoText = String.valueOf(
+                    ((JavascriptExecutor) driver).executeScript(
+                            "return document.getElementById('user-info').textContent;"));
+            java.io.File screenshot = ((org.openqa.selenium.TakesScreenshot) driver)
+                    .getScreenshotAs(org.openqa.selenium.OutputType.FILE);
+            screenshot.renameTo(new java.io.File("target/e2e-register-failure.png"));
+            fail("Inscription non aboutie. URL: " + driver.getCurrentUrl()
+                    + " | message.textContent: '" + messageText + "'"
+                    + " | user-info.textContent: '" + userInfoText + "'"
+                    + " | (capture : target/e2e-register-failure.png)");
         }
         assertTrue(driver.findElement(By.id("shop-section")).isDisplayed());
     }

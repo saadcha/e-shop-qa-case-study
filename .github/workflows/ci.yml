@@ -38,3 +38,13 @@ jobs:
 
       - name: Tests E2E (interface web)
         run: mvn -B test -Pe2e
+
+      - name: Upload captures E2E en cas d'echec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-diagnostics
+          path: |
+            target/e2e-*.png
+            target/surefire-reports/
+          retention-days: 7

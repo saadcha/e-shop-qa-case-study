@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.TimeoutException;
@@ -105,11 +106,11 @@ class UiTest {
     /** Clique sur un bouton et attend un effet ; recommence une fois si besoin. */
     private void clickAndWaitFor(Runnable action, java.util.function.Supplier<Boolean> effect) {
         for (int attempt = 1; attempt <= 2; attempt++) {
-            action.run();
             try {
+                action.run();
                 wait.until(d -> effect.get());
                 return;
-            } catch (TimeoutException e) {
+            } catch (TimeoutException | NoSuchElementException | StaleElementReferenceException e) {
                 if (attempt == 2) {
                     throw e;
                 }
@@ -186,14 +187,12 @@ class UiTest {
         login("client@eshop.com", "client123");
 
         // Ajouter 2x "Souris sans fil ergonomique" (349.00 DH) : total attendu 698.00
+        String card = "//div[contains(@class,'product-card')][.//h3[contains(text(),'Souris sans fil')]]";
         clickAndWaitFor(
                 () -> {
-                    WebElement card = driver.findElement(By.xpath(
-                            "//div[contains(@class,'product-card')][.//h3[contains(text(),'Souris sans fil')]]"));
-                    WebElement qty = card.findElement(By.className("qty-input"));
-                    qty.clear();
-                    qty.sendKeys("2");
-                    card.findElement(By.className("add-btn")).click();
+                    // la quantité est tapée via type() : vérifiée et retentée si perdue
+                    type(By.xpath(card + "//input[contains(@class,'qty-input')]"), "2");
+                    driver.findElement(By.xpath(card + "//button[contains(@class,'add-btn')]")).click();
                 },
                 () -> driver.findElement(By.id("cart-total")).getText().contains("698.00"));
 

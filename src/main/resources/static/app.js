@@ -105,7 +105,7 @@ async function loadProducts() {
       "<p class='stock'>En stock : " + product.stock + "</p>" +
       "<div class='buy-row'>" +
       "<input class='qty-input' type='number' min='1' value='1' aria-label='quantite'>" +
-      "<button class='add-btn'>Ajouter</button>" +
+      "<button type='button' class='add-btn'>Ajouter</button>" +
       "</div>";
     card.querySelector(".add-btn").addEventListener("click", () => {
       const qty = parseInt(card.querySelector(".qty-input").value, 10) || 1;
@@ -146,7 +146,7 @@ async function loadCart() {
       row.innerHTML =
         "<span>" + item.productName + " x" + item.quantity + "</span>" +
         "<span>" + (item.unitPrice * item.quantity).toFixed(2) + " DH</span>" +
-        "<button class='remove-btn danger'>Retirer</button>";
+        "<button type='button' class='remove-btn danger'>Retirer</button>";
       row.querySelector(".remove-btn").addEventListener("click", () => removeCartItem(item.id));
       box.appendChild(row);
     });

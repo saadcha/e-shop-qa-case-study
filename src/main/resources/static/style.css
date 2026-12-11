@@ -1,6 +1,10 @@
 /* E-Shop — styles du front de demonstration */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* IMPORTANT : une regle CSS "display" ecrase l'attribut hidden du navigateur.
+   Cette regle garantit que [hidden] masque bien les sections. */
+[hidden] { display: none !important; }
+
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: #f4f6f9;

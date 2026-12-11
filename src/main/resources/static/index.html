@@ -12,7 +12,7 @@
   <h1>&#128722; E-Shop</h1>
   <div id="user-area">
     <span id="user-info"></span>
-    <button id="logout-btn" hidden>D&eacute;connexion</button>
+    <button id="logout-btn" type="button" hidden>D&eacute;connexion</button>
   </div>
 </header>
 
@@ -26,7 +26,7 @@
     <input id="login-email" type="email" value="client@eshop.com">
     <label for="login-password">Mot de passe</label>
     <input id="login-password" type="password" value="client123">
-    <button id="login-btn">Se connecter</button>
+    <button id="login-btn" type="button">Se connecter</button>
   </div>
 
   <div class="card">
@@ -37,7 +37,7 @@
     <input id="reg-email" type="email" placeholder="vous@exemple.com">
     <label for="reg-password">Mot de passe (6 caract&egrave;res min.)</label>
     <input id="reg-password" type="password" placeholder="......">
-    <button id="register-btn">S'inscrire</button>
+    <button id="register-btn" type="button">S'inscrire</button>
   </div>
 </section>
 
@@ -54,7 +54,7 @@
         <input id="prod-desc" placeholder="Description">
         <input id="prod-price" type="number" step="0.01" placeholder="Prix">
         <input id="prod-stock" type="number" placeholder="Stock">
-        <button id="add-product-btn">Ajouter le produit</button>
+        <button id="add-product-btn" type="button">Ajouter le produit</button>
       </div>
     </div>
   </section>
@@ -64,8 +64,8 @@
       <h2>Mon panier</h2>
       <div id="cart-items"></div>
       <p id="cart-total-line">Total : <strong id="cart-total">0,00</strong> DH</p>
-      <button id="checkout-btn">Passer commande</button>
-      <button id="clear-cart-btn" class="secondary">Vider le panier</button>
+      <button id="checkout-btn" type="button">Passer commande</button>
+      <button id="clear-cart-btn" type="button" class="secondary">Vider le panier</button>
     </div>
 
     <div class="card">

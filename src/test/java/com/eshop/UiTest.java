@@ -18,6 +18,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import java.time.Duration;
 import java.util.UUID;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -57,6 +58,13 @@ class UiTest {
         driver.get(baseUrl());
         ((JavascriptExecutor) driver).executeScript("localStorage.clear();");
         driver.get(baseUrl());
+        waitForAppReady();
+    }
+
+    /** Attend que le front (app.js) soit reellement executable. */
+    private void waitForAppReady() {
+        wait.until(d -> Boolean.TRUE.equals(
+                ((JavascriptExecutor) d).executeScript("return typeof register === 'function';")));
     }
 
     private String baseUrl() {
@@ -65,6 +73,7 @@ class UiTest {
     }
 
     private void login(String email, String password) {
+        waitForAppReady();
         driver.findElement(By.id("login-email")).clear();
         driver.findElement(By.id("login-email")).sendKeys(email);
         driver.findElement(By.id("login-password")).clear();
@@ -94,6 +103,16 @@ class UiTest {
         driver.findElement(By.id("reg-email")).sendKeys(email);
         driver.findElement(By.id("reg-password")).clear();
         driver.findElement(By.id("reg-password")).sendKeys("secret123");
+
+        // Verifie que les saisies sont bien arrivees dans le DOM avant de cliquer
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        assertEquals("Client UI", js.executeScript("return document.getElementById('reg-fullname').value;"),
+                "La saisie du nom n'est pas arrivee dans le champ");
+        assertEquals(email, js.executeScript("return document.getElementById('reg-email').value;"),
+                "La saisie de l'email n'est pas arrivee dans le champ");
+        assertEquals("secret123", js.executeScript("return document.getElementById('reg-password').value;"),
+                "La saisie du mot de passe n'est pas arrivee dans le champ");
+
         driver.findElement(By.id("register-btn")).click();
 
         try {

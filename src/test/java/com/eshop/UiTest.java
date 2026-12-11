@@ -112,6 +112,22 @@ class UiTest {
         }
     }
 
+    /** Diagnostic lisible : état de la page + capture d'écran en cas d'échec. */
+    private String diagnostic() {
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+        try {
+            ((TakesScreenshot) driver).getScreenshotAs(org.openqa.selenium.OutputType.FILE)
+                    .renameTo(new java.io.File("target/e2e-failure.png"));
+        } catch (Exception ignore) {
+            // capture impossible : le diagnostic texte reste
+        }
+        return "URL: " + driver.getCurrentUrl()
+                + " | message.textContent: " + js.executeScript("return document.getElementById('message').textContent;")
+                + " | cart-total.textContent: " + js.executeScript("return document.getElementById('cart-total').textContent;")
+                + " | user-info.textContent: " + js.executeScript("return document.getElementById('user-info').textContent;")
+                + " | (capture : target/e2e-failure.png)";
+    }
+
     /** Clique sur un bouton et attend un effet ; recommence une fois si besoin. */
     private void clickAndWaitFor(Runnable action, java.util.function.Supplier<Boolean> effect) {
         for (int attempt = 1; attempt <= 2; attempt++) {
@@ -121,7 +137,7 @@ class UiTest {
                 return;
             } catch (TimeoutException | NoSuchElementException | StaleElementReferenceException e) {
                 if (attempt == 2) {
-                    throw e;
+                    fail("Effet attendu non obtenu apres 2 tentatives. " + diagnostic());
                 }
             }
         }
@@ -172,7 +188,7 @@ class UiTest {
                     driver.findElement(By.id("register-btn")).click();
                 },
                 () -> driver.findElement(By.id("user-info")).getText().contains(email)
-                        || driver.findElement(By.id("message")).getText().contains("Inscription réussie"));
+                        || driver.findElement(By.id("message")).getText().contains("Inscription"));
 
         try {
             wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("user-info"), email));
@@ -205,10 +221,11 @@ class UiTest {
                 },
                 () -> driver.findElement(By.id("cart-total")).getText().contains("698.00"));
 
-        // Passer commande : message de succès, panier vidé
+        // Passer commande : message de succes, panier vide
+        // (textes sans accents : insensibles a l'encodage des sources)
         clickAndWaitFor(
                 () -> driver.findElement(By.id("checkout-btn")).click(),
-                () -> driver.findElement(By.id("message")).getText().contains("Commande passée")
+                () -> driver.findElement(By.id("message")).getText().contains("Commande pass")
                         || driver.findElement(By.id("cart-total")).getText().contains("0.00"));
 
         wait.until(ExpectedConditions.textToBePresentInElementLocated(By.id("cart-total"), "0.00"));

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Shop — QA Case Study</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>&#128722; E-Shop</h1>
+  <div id="user-area">
+    <span id="user-info"></span>
+    <button id="logout-btn" hidden>D&eacute;connexion</button>
+  </div>
+</header>
+
+<div id="message" hidden></div>
+
+<!-- ============ AUTHENTIFICATION ============ -->
+<section id="auth-section">
+  <div class="card">
+    <h2>Connexion</h2>
+    <label for="login-email">Email</label>
+    <input id="login-email" type="email" value="client@eshop.com">
+    <label for="login-password">Mot de passe</label>
+    <input id="login-password" type="password" value="client123">
+    <button id="login-btn">Se connecter</button>
+  </div>
+
+  <div class="card">
+    <h2>Cr&eacute;er un compte</h2>
+    <label for="reg-fullname">Nom complet</label>
+    <input id="reg-fullname" type="text" placeholder="Pr&eacute;nom Nom">
+    <label for="reg-email">Email</label>
+    <input id="reg-email" type="email" placeholder="vous@exemple.com">
+    <label for="reg-password">Mot de passe (6 caract&egrave;res min.)</label>
+    <input id="reg-password" type="password" placeholder="......">
+    <button id="register-btn">S'inscrire</button>
+  </div>
+</section>
+
+<!-- ============ BOUTIQUE ============ -->
+<main id="shop-section" hidden>
+  <section id="catalog">
+    <h2>Catalogue</h2>
+    <div id="product-list"></div>
+
+    <div id="admin-panel" hidden>
+      <h3>Admin &mdash; ajouter un produit</h3>
+      <div class="admin-form">
+        <input id="prod-name" placeholder="Nom">
+        <input id="prod-desc" placeholder="Description">
+        <input id="prod-price" type="number" step="0.01" placeholder="Prix">
+        <input id="prod-stock" type="number" placeholder="Stock">
+        <button id="add-product-btn">Ajouter le produit</button>
+      </div>
+    </div>
+  </section>
+
+  <aside id="side-panels">
+    <div class="card">
+      <h2>Mon panier</h2>
+      <div id="cart-items"></div>
+      <p id="cart-total-line">Total : <strong id="cart-total">0,00</strong> DH</p>
+      <button id="checkout-btn">Passer commande</button>
+      <button id="clear-cart-btn" class="secondary">Vider le panier</button>
+    </div>
+
+    <div class="card">
+      <h2>Mes commandes</h2>
+      <div id="orders-list"></div>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <p>E-Shop QA Case Study &mdash; projet portfolio D&eacute;veloppement + QA &mdash;
+     <a href="swagger-ui.html">Documentation API (Swagger)</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

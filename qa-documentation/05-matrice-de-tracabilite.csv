@@ -1,0 +1,18 @@
+Exigence_ID;Exigence;Source;Type;Cas_de_test;Nb_cas;Executes;Reussis;Echoues;Couverture;Commentaire
+R1;Un produit a un nom; une description; un prix strictement positif et un stock >= 0;README projet - regle 1;Regle metier;;0;0;0;0;0 %;Cas a rediger : nominal + prix nul + prix negatif + stock negatif
+R2;La quantite ajoutee au panier doit etre >= 1;README projet - regle 2;Regle metier;TC-CART-001;TC-CART-003;2;0;0;0;0 %;Etendre : quantite nulle; quantite tres grande; quantite non entiere
+R3;Total du panier = somme (prix unitaire x quantite);README projet - regle 3;Regle metier;TC-CART-001;TC-CART-004;2;0;0;0;0 %;Verifier aussi apres modification / suppression de ligne
+R4;Une commande est creee a partir du panier puis le panier est vide;README projet - regle 4;Regle metier;TC-ORD-001;TC-ORD-002;2;0;0;0;0 %;
+R5;Total de la commande = somme (prix unitaire x quantite);README projet - regle 5;Regle metier;TC-ORD-003;1;0;0;0;0 %;Comparaison systematique panier vs commande (cas a 2 lignes)
+R6;Stock suffisant requis a la commande; stock decremente apres validation;README projet - regle 6;Regle metier;TC-ORD-004;TC-ORD-005;2;0;0;0;0 %;
+R7;Un client ne peut consulter que ses propres commandes;README projet - regle 7;Regle metier;TC-ORD-006;TC-SEC-001;2;0;0;0;0 %;
+R8;Creation / modification / suppression de produits reservee au role ADMIN;README projet - regle 8;Regle metier;TC-PROD-007;1;0;0;0;0 %;Ajouter : modification et suppression par un client
+F-AUTH-01;Inscription d'un client avec validation des champs;README - endpoints;Fonctionnel;TC-AUTH-001;TC-AUTH-004;4;0;0;0;0 %;
+F-AUTH-02;Connexion et emission d'un token JWT valide;README - endpoints;Fonctionnel;TC-AUTH-005;TC-AUTH-006;2;0;0;0;0 %;Ajouter : token expire; token altere; format Bearer
+F-PROD-01;Liste paginee et recherche de produits;README - endpoints;Fonctionnel;TC-PROD-001;TC-PROD-002;2;0;0;0;0 %;Ajouter : pagination (page/size); keyword vide; keyword sans resultat
+F-PROD-02;Detail d'un produit;README - endpoints;Fonctionnel;TC-PROD-003;1;0;0;0;0 %;
+F-PROD-03;Creation / modification / suppression de produits;README - endpoints;Fonctionnel;TC-PROD-004;TC-PROD-006;3;0;0;0;0 %;Ajouter : modification; suppression; suppression inexistante
+F-CART-01;Gestion du panier (ajout / modification / suppression / vidage);README - endpoints;Fonctionnel;TC-CART-001;TC-CART-004;4;0;0;0;0 %;Ajouter : suppression de ligne; vidage complet
+F-ORD-01;Passage de commande;README - endpoints;Fonctionnel;TC-ORD-001;1;0;0;0;0 %;
+F-ORD-02;Historique et detail des commandes;README - endpoints;Fonctionnel;;0;0;0;0;0 %;Cas a rediger
+F-SEC-01;Protection des routes (JWT requis);README - endpoints;Securite;TC-SEC-001;TC-SEC-002;2;0;0;0;0 %;
